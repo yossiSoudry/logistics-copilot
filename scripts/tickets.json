@@ -1,0 +1,15 @@
+{
+  "milestones": ["v1 chat", "v2 data", "v3 deploy"],
+  "tickets": [
+    { "title": "First version: chat, tools, limits, tests and gate", "milestone": "v1 chat", "label": "enhancement", "why": "spec.md סעיפים 2, 4, 6, 7", "done": ["כל עשר השורות הראשונות ב-spec.md סעיף 7 מכוסות בבדיקות", "ה-CI ירוק בלי מפתח ובלי עלות", "אפשר לשאול שאלה בדפדפן ולקבל תשובה מוזרמת"], "test": "pnpm test, pnpm evals:check", "out": "Postgres, פריסה" },
+    { "title": "Run the evals on the real model and record a baseline", "milestone": "v1 chat", "label": "enhancement", "why": "spec.md סעיף 7, שורות 11 ו-12", "done": ["שורה ראשונה ב-evals/history.csv", "כל כישלון הוסבר ב-PR: הסוכן או המקרה", "אומדן העלות ב-architecture.md הוחלף במספר שנמדד"], "test": "pnpm evals (עולה כסף, באישור בלבד)", "out": "שיפור הפרומפט" },
+    { "title": "Compare Sonnet 5.6 against the baseline", "milestone": "v1 chat", "label": "enhancement", "why": "architecture.md, החלטת המודל", "done": ["שני הציונים ושתי העלויות ב-history.csv", "ההחלטה ב-architecture.md אושרה או הוחלפה"], "test": "pnpm evals לכל מודל", "out": "effort אחר" },
+    { "title": "Store chats in Postgres", "milestone": "v2 data", "label": "enhancement", "why": "spec.md סעיף 5: שיחות נשמרות 90 יום", "done": ["שיחה נשארת אחרי הפעלה מחדש", "שאלה ותשובה נשמרות יחד או בכלל לא", "הבדיקות הקיימות של השרת עוברות גם מול Postgres"], "test": "tests/store.test.js", "out": "מחיקה אחרי 90 יום" },
+    { "title": "Keep the daily spend in Postgres", "milestone": "v2 data", "label": "enhancement", "why": "spec.md סעיף 6: 3$ ביום. היום הפעלה מחדש מאפסת את המונה", "done": ["ההוצאה של היום נשמרת אחרי הפעלה מחדש", "כל קריאה למודל היא שורה ב-model_calls"], "test": "tests/limits.test.js", "out": "דוח הוצאות" },
+    { "title": "Delete chats older than 90 days", "milestone": "v2 data", "label": "enhancement", "why": "spec.md סעיף 5", "done": ["שיחה בת 91 יום נמחקת עם ההודעות שלה", "שיחה בת 89 יום נשארת"], "test": "tests/store.test.js", "out": "ייצוא" },
+    { "title": "Read shipments from Airtable instead of the mock file", "milestone": "v2 data", "label": "enhancement", "why": "architecture.md, טבלת היעד", "done": ["טוקן לקריאה בלבד, לבסיס אחד", "כש-Airtable לא זמין העובד רואה הודעה, ולא תשובה מנתונים ישנים"], "test": "tests/data.test.js, עם שרת מדומה", "out": "כתיבה" },
+    { "title": "Add GET /health", "milestone": "v3 deploy", "label": "enhancement", "why": "השיעור הבא: בדיקת תקינות אחרי פריסה", "done": ["200 כשהמסד זמין והמפתח מוגדר", "503 בכל מצב אחר, בלי פרטים"], "test": "tests/server.test.js", "out": "ניטור" },
+    { "title": "Write runbook.md", "milestone": "v3 deploy", "label": "documentation", "why": "השיעור הבא: מה עושים כשנשבר", "done": ["סעיף לכל תקלה: האפליקציה נפלה, 429, מפתח דלף, שחזור מסד", "כל סעיף הוא רשימת פעולות"], "test": "אדם אחר מבצע סעיף אחד לפי הכתוב", "out": "תורנות" },
+    { "title": "Deploy to Railway", "milestone": "v3 deploy", "label": "enhancement", "why": "architecture.md, Place", "done": ["מיזוג ל-main מעלה גרסה", "הסודות רק ב-Variables", "חזרה לגרסה קודמת נוסתה פעם אחת"], "test": "שאלה אחת מהטלפון", "out": "כתובת מותאמת" }
+  ]
+}
